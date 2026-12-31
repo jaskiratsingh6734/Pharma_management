@@ -1,0 +1,100 @@
+{% extends 'homePage.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dealer.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class = "dealerform">
+<div class="formtitle d-flex justify-content-center p-2 text-white">
+    <h1>Add Medicine Details</h1>
+</div>
+
+<form method="POST" class="df1 row g-3">
+  {% csrf_token %}
+  <div class="row align-items-center mb-4">
+  <div class="col-md-2">
+    <label for="Fname" class="form-label">Medicine ID:</label>
+  </div>
+  <div class="col-md-2">
+    <input type="text" id="mId" class="form-control" placeholder="Medicine ID" name="medicineId" aria-label="Medicine ID">
+  </div>
+ 
+    </div>
+  <div class="row align-items-center mb-4">
+  <div class="col-2">
+    <label for="mName" class="form-label">Medicine name:</label>
+    </div>
+    <div class="col-md-4">
+    <input type="text" class="form-control" placeholder="Medicine name" name="medicineName" id="mName">
+    </div>
+  </div>
+    <div class="row align-items-center mb-4">
+
+   <div class="col-md-2">
+    <label for="dName" class="form-label">Dealer name:</label>
+  </div>
+   <div class="col-md-4">
+    <input type="name" class="form-control" placeholder="Dealer name" name="dealerName" id="dName">
+  </div>
+    </div>
+      <div class="row align-items-center mb-4">
+ <div class="col-md-2">
+    <label for="Price" class="form-label">Price:</label>
+  </div>
+  <div class="col-md-2">
+    <input type="number" class="form-control" placeholder="Price" name="price" id="Price">
+  </div>
+    </div>
+     <div class="row align-items-center mb-4">
+ <div class="col-md-2">
+    <label for="Stock" class="form-label">Stock:</label>
+  </div>
+  <div class="col-md-2">
+    <input type="number" class="form-control" placeholder="Stock" name="stock" id="Stock">
+  </div>
+    </div>
+     <div class="row align-items-center mb-4">
+
+   <div class="col-md-2">
+    <label for="dsc" class="form-label">Category:</label>
+  </div>
+   <div class="col-md-6">
+  
+   <select class="form-select" placeholder="Choose category"  name="description" id="dsc" aria-label="Default select example">
+            <option selected>Choose category</option>
+            <option value="Lung disease">Lung disease</option>
+            <option value="Cancer">Cancer</option>
+            <option value="Cough">Cough</option>
+            <option value="Acne">Acne</option>
+            <option value="Heart disease">Heart disease</option>
+            <option value="Skin disease">Skin disease</option>
+            </select>
+  </div>
+    </div>
+     <div class="row align-items-center mb-4">
+
+    <div class="col-md-9">
+      <button type="reset" class="btn btn-light border me-3">Cancel</button>
+      <button type="submit" class="btn btn-primary ">Add Record</button>
+
+    </div>
+
+  </div>
+   <div class="row align-items-center mb-4">
+    <div class = "col-md-9 text-danger">
+      
+      {{  form.medicineId.errors  }}
+            {{  form.dealerName.errors  }}
+
+      {{  form.medicineName.errors  }}
+      {{  form.price.errors  }}
+      {{  form.stock.errors  }}
+      {{  form.description.errors  }}
+    </div>
+  </div>
+</form>
+</div>
+{% endblock %}
+ 

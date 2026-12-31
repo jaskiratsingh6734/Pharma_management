@@ -1,0 +1,68 @@
+{% extends 'homePage.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dealer.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class = "dealerform">
+<div class="formtitle d-flex justify-content-center p-2 text-white">
+    <h1>Purchase Details</h1>
+</div>
+<table class="table table-hover table-striped-columns">
+  <thead>
+    <tr>
+      <th scope="col">Purchase Id</th>
+      <th scope="col">Product Name</th>
+      <th scope="col">Category</th>
+      <th scope="col">Price</th>
+      <th scope="col">Total Price</th>
+      <th scope="col">Customer name</th>
+      <th scope="col">Mobile</th>
+      <th scope="col">Email</th>
+      <th scope="col">Address</th>
+      <th scope="col">Quantity</th>
+      <th scope="col">Date</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    {% for pd in purchaseDtl  %}
+   <tr 
+    style="cursor:pointer;"
+    
+    
+    data-id="{{ pd.id }}"
+    data-product="{{  pd.medicine_name }}"
+    data-category="{{ pd.category  }}"
+    data-price="{{pd.price }}"
+    data-Tprice = "{{pd.Totalprice}}"
+    data-Cname="{{pd.CustomerName }}"
+    data-mobile="{{pd.mobile }}"
+     data-email="{{ pd.email  }}"
+    data-address="{{  pd.address }}"
+    data-quantity = "{{  pd.quantity }}"
+    data-date = "{{pd.date}}"
+>
+      <th scope="row">{{ pd.id }}</th>
+        
+      <td>{{ pd.medicine_name }}</td>
+      <td>{{  pd.category }}</td>  
+      <td>{{pd.price }}</td>
+      <td>{{pd.Totalprice}}</td>
+      <td>{{ pd.CustomerName }}</td>
+      <td>{{ pd.mobile }}</td>
+      <td>{{ pd.email }}</td>
+      <td>{{ pd.address }}</td>
+      <td>{{ pd.quantity }}</td>
+      <td>{{ pd.date }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+</div>
+
+{% endblock %}
+ 

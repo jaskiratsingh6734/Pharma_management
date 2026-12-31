@@ -1,0 +1,143 @@
+{% extends 'homePage.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dealer.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class = "dealerform">
+<div class="formtitle d-flex justify-content-center p-2 text-white">
+    <h1>Add Purchase Details</h1>
+</div>
+
+<form method="POST" class="df1 row g-3">
+  {% csrf_token %}
+
+  <div class="row align-items-center mb-4">
+    <div class="col-md-3">
+      <label class="form-label">Product name:</label>
+    </div>
+
+    <div class="col-md-4">
+      <input type="text"
+             name="product_name"
+             class="form-control"
+             placeholder="Product name">
+    </div>
+  </div>
+
+  <div class="row align-items-center mb-4">
+
+    <div class="col-md-3">
+      <label class="form-label">Customer name:</label>
+    </div>
+
+    <div class="col-md-4">
+      <input type="text"
+             name="first_name"
+             class="form-control"
+             placeholder="First name">
+    </div>
+
+    <div class="col-md-5">
+      <input type="text"
+             name="last_name"
+             class="form-control"
+             placeholder="Last name">
+    </div>
+
+  </div>
+
+  <div class="row align-items-center mb-4">
+
+    <div class="col-md-3">
+      <label class="form-label">Phone number:</label>
+    </div>
+
+    <div class="col-md-4">
+      <input type="text"
+             name="phone_number"
+             class="form-control"
+             placeholder="Phone number">
+    </div>
+
+  </div>
+
+<div class="row align-items-center mb-4">
+
+    <div class="col-md-3">
+      <label class="form-label">Date:</label>
+    </div>
+
+    <div class="col-md-4">
+      <input type="date"
+             name="date"
+             class="form-control"
+             placeholder="purchaseDate">
+    </div>
+
+  </div>
+
+  <div class="row align-items-center mb-4">
+
+    <div class="col-md-3">
+      <label class="form-label">Price:</label>
+    </div>
+
+    <div class="col-md-2">
+      <input type="number"
+             name="price"
+             class="form-control"
+             placeholder="Price">
+    </div>
+
+  </div>
+
+  <div class="row align-items-center mb-4">
+
+    <div class="col-md-3">
+      <label class="form-label">Quantity:</label>
+    </div>
+
+    <div class="col-md-2">
+      <input type="number"
+             name="quantity"
+             class="form-control"
+             placeholder="Quantity">
+    </div>
+
+  </div>
+
+  <div class="row align-items-center mb-4">
+
+    <div class="col-3"></div>
+
+    <div class="col-md-9">
+      <button type="reset" class="btn btn-light border me-5">
+        Cancel
+      </button>
+
+      <button type="submit" class="btn btn-primary">
+        Add Record
+      </button>
+    </div>
+
+  </div>
+<div class="row align-items-center mb-4">
+    <div class = "col-md-9 text-danger">
+      
+  {{  form.first_name.errors  }}
+      {{  form.last_name.errors  }}
+      {{form.product_name.errors}}
+            {{  form.phone_number.errors  }}
+          {{form.quantity.errors}}
+      {{  form.price.errors  }}
+
+
+    </div>
+  </div>
+</form>
+</div>
+{% endblock %}
+ 

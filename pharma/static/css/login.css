@@ -1,0 +1,13 @@
+.loginform {
+    width: 800px;
+    margin:auto !important;
+    border: 1px solid rgb(59, 57, 57); 
+    background-color: palegoldenrod ;
+}
+
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

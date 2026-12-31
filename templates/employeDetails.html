@@ -1,0 +1,128 @@
+{% extends 'homePage.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dealer.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class = "dealerform">
+<div class="formtitle d-flex justify-content-center p-2 text-white">
+    <h1>Employe Details</h1>
+</div>
+<table class="table table-hover table-striped-columns">
+  <thead>
+    <tr>
+      <th scope="col">Id no.</th>
+      <th scope="col">First Name</th>
+      <th scope="col">Last Name</th>
+      <th scope="col">Date of join</th>
+      <th scope="col">Address</th>
+      <th scope="col">Phone number</th>
+      <th scope="col">Email</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    {% for em in employe  %}
+    <tr
+    style="cursor:pointer;"
+    data-bs-toggle="modal"
+    data-bs-target="#employModal"
+    data-id="{{ em.id }}"
+    data-first="{{ em.first_name }}"
+    data-last="{{ em.last_name }}"
+    data-date="{{ em.dateOfjoin|date:'Y-m-d' }}"
+    data-address="{{em.address }}"
+    data-phone="{{ em.phone_number  }}"
+    data-email="{{ em.email  }}">
+      <th scope="row">{{ em.id }}</th>
+      
+      <td>{{ em.first_name }}</td>
+      <td>{{em.last_name }}</td>
+      <td>{{ em.dateOfjoin }}</td>
+      <td>{{em.address }}</td>
+      <td>{{em.phone_number }}</td>
+      <td>{{em.email }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+</div>
+<div class="modal fade" id="employModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Employe Update</h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{% url 'EmployeUpdate' %}">
+            {% csrf_token %}
+            <div class="modal-body">
+                     <input type="hidden" id="mId"
+             name="id"
+             class="form-control">
+           
+                
+                <p><strong>First Name:</strong><input type="text" id="mFirst"
+             name="first_name"
+             class="form-control">
+            </p>
+                <p><strong>Last Name:</strong><input type="text" id="mLast"
+             name="last_name"
+             class="form-control">
+            </p>
+             <p><strong>Date of join:</strong><input type="date" id="mDate"
+             name="date_of_join"
+             class="form-control">
+            </p>
+            <p><strong>Address:</strong><input type="text" id="mAddress"
+             name="address"
+             class="form-control">
+            </p>
+                <p><strong>Phone:</strong><input type="number" id="mPhone"
+             name="phone_number"
+             class="form-control">
+            </p>
+                <p><strong>Email:</strong><input type="email" id="mEmail"
+             name="email"
+             class="form-control">
+            </p>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="submit">
+                    Update
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+        </form>
+        </div>
+    </div>
+</div>
+
+<script>
+
+  const employModal = document.getElementById("employModal") ;
+
+  employModal.addEventListener('show.bs.modal',  function(event){
+
+      const row = event.relatedTarget;
+      document.getElementById('mId').value = row.getAttribute('data-id')
+      document.getElementById('mFirst').value = row.getAttribute('data-first')
+      document.getElementById('mLast').value = row.getAttribute('data-last')
+      document.getElementById('mDate').value  = row.getAttribute('data-date')
+      document.getElementById('mAddress').value = row.getAttribute('data-address')
+      document.getElementById('mPhone').value = row.getAttribute('data-phone')
+      document.getElementById('mEmail').value = row.getAttribute('data-email')
+  })
+
+</script>
+{% endblock %}
+ 

@@ -1,0 +1,62 @@
+{% extends 'medicineHeaders.html' %}
+{% load static %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+{% block content  %}
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show">
+            {{ message }}
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    {% endfor %}
+{% endif %}
+<div class ="login-wrapper">
+<div class="loginform">
+  <div class="formtitle d-flex justify-content-center text-white">
+    <h1>Login</h1>
+  </div>
+<form class="p-4 "  method="POST" action="{% url 'Login' %}">
+    {% csrf_token %}
+
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Login Id</label>
+    <input type="email" class="form-control" name="loginId" id="exampleInputEmail1" aria-describedby="emailHelp">
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Password</label>
+    <input type="password" class="form-control" name="password" id="exampleInputPassword1">
+  </div>
+
+<div class="row align-items-center mt-4">
+    <div class = "col-md-9 text-danger">
+      <button
+    type="submit"
+  >
+    Submit
+</button>
+      <a href="{% url 'SignIn' %}" class="ms-4">
+           SignIn
+        </a>
+     
+    </div>
+  </div>
+  {% if msg %}
+  <div class="row align-items-center mt-4">
+    <div class = "col-md-9 text-danger">
+      
+      {{  msg }}
+     
+    </div>
+  </div>
+  {% endif %}
+</form>
+</div>
+</div>
+
+
+{% endblock %}

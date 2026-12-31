@@ -1,0 +1,122 @@
+{% extends 'homePage.html' %}
+{% load static %}
+
+
+{% block content %}
+<div class = "dealerform">
+<div class="formtitle d-flex justify-content-center p-2 text-white">
+    <h1>Medicine Details</h1>
+</div>
+<table class="table table-hover table-striped-columns">
+  <thead>
+    <tr>
+      
+      <th scope="col">Medicine Id</th>
+      <th scope="col">Medicine Name</th>
+      <th scope="col">Dealer Name</th>
+      <th scope="col">Price</th>
+      <th scope="col">Stock</th>
+      <th scope="col">Category</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for mds in mds  %}
+    <tr  
+    style = "cursor:pointer;"
+    data-bs-toggle = "modal"
+    data-bs-target="#MedicineModal"
+    
+    data-medicineId="{{mds.medicineId}}"
+    data-medicineName="{{mds.medicineName}}"
+    data-dealerName = "{{mds.dealerName}}"
+    data-price = "{{mds.price}}"
+    data-stock = "{{mds.stock}}"
+    data-Description = "{{mds.description}}"
+    
+    >
+      <th scope="row">{{mds.medicineId}}</th>
+        
+      
+      <td>{{ mds.medicineName }}</td>
+      <td>{{ mds.dealerName }}</td>
+      <td>{{ mds.price }}</td>
+      <td>{{ mds.stock}}</td>
+      <td>{{ mds.description}}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<div class="modal" id="MedicineModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Medicine update</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="POST" action="{% url 'MedicineUpdate' %}">
+            {% csrf_token %}
+      <div class="modal-body">
+         <input type="hidden" id="mId"
+             name="id"
+             class="form-control">
+          <p><strong>Medicine Id:</strong>   <input type="text" id="mMedicineId"
+             name="MedicineId"
+             class="form-control">
+            </p>
+                <p><strong>Medicine Name:</strong><input type="text" id="mMedicineName"
+             name="medicineName"
+             class="form-control">
+            </p>
+                <p><strong>Dealer Name:</strong><input type="text" id="mDealer"
+             name="dealerName"
+             class="form-control">
+            </p>
+                <p><strong>Price:</strong><input type="number" id="mPrice"
+             name="price"
+             class="form-control">
+            </p>
+                <p><strong>Stock:</strong><input type="number" id="mStock"
+             name="stock"
+             class="form-control">
+            </p>
+                <p><strong>Category:</strong> <select class="form-select"  name="description" id="mDescription" aria-label="Default select example">
+            
+            <option value="Lung disease">Lung disease</option>
+            <option value="Cancer">Cancer</option>
+            <option value="Cough">Cough</option>
+            <option value="Acne">Acne</option>
+            <option value="Heart disease">Heart disease</option>
+            </select>
+            </p>
+            
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+     </form>
+  </div>
+</div>
+</div>
+
+<script>
+
+const medicineModal = document.getElementById("MedicineModal") ;
+
+medicineModal.addEventListener('show.bs.modal', function(event){
+
+      const row = event.relatedTarget;
+      document.getElementById('mMedicineId').value  = row.getAttribute('data-medicineId')
+      document.getElementById('mMedicineName').value = row.getAttribute('data-medicineName')
+      document.getElementById('mDealer').value  = row.getAttribute('data-dealerName')
+      document.getElementById('mPrice').value = row.getAttribute('data-price')
+      document.getElementById('mStock').value = row.getAttribute('data-stock')
+      document.getElementById('mDescription').value  = row.getAttribute('data-Description')
+
+})
+
+
+</script>
+{% endblock %}
+ 

@@ -1,0 +1,120 @@
+{% extends 'homePage.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dealer.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class = "dealerform">
+<div class="formtitle d-flex justify-content-center p-2 text-white">
+    <h1>Customer Details</h1>
+</div>
+<table class="table table-hover table-striped-columns">
+  <thead>
+    <tr>
+      <th scope="col">Customer Id</th>
+      <th scope="col">First name</th>
+      <th scope="col">Last name</th>
+      <th scope="col">Address</th>
+      <th scope="col">Phone number</th>
+      <th scope="col">Email</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for customer in customers  %}
+    <tr
+    style="cursor:pointer;"
+    data-bs-toggle="modal"
+    data-bs-target="#customerModal"
+    data-id="{{ customer.id }}"
+    data-first="{{ customer.first_name }}"
+    data-last="{{ customer.last_name }}"
+    data-address="{{customer.address }}"
+    data-phone="{{ customer.phone_number  }}"
+    data-email="{{ customer.email  }}"
+    >
+      <th scope="row">{{customer.id}}</th>
+        
+      <td>{{ customer.first_name }}</td>
+      <td>{{ customer.last_name }}</td>
+      <td>{{  customer.address }}</td>
+      <td>{{  customer.phone_number }}</td>
+      <td>{{  customer.email }}</td>
+
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<div class="modal fade" id="customerModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Remove Customer</h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+        <form method="POST" action="{% url 'CustomerUpdate' %}">
+            {% csrf_token %}
+            <div class="modal-body">
+               
+                 <input type="hidden" id="mId"
+             name="id"
+             class="form-control">
+                <p><strong>First Name:</strong><input type="text" id="mFirst"
+             name="first_name"
+             class="form-control" readonly>
+            </p>
+                <p><strong>Last Name:</strong><input type="text" id="mLast"
+             name="last_name"
+             class="form-control" readonly>
+            </p>
+           
+            <p><strong>Address:</strong><input type="text" id="mAddress"
+             name="address"
+             class="form-control" readonly>
+            </p>
+                <p><strong>Phone:</strong><input type="number" id="mPhone"
+             name="phone_number"
+             class="form-control" readonly>
+            </p>
+                <p><strong>Email:</strong><input type="email" id="mEmail"
+             name="email"
+             class="form-control" readonly>
+            </p>
+
+            </div>
+
+            <div class="modal-footer">
+                 <button type="submit" class="btn btn-danger" >
+                    Delete
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+            
+        </div>
+    </form>
+    </div>
+</div>
+</div>
+<script>
+
+  const customerModal = document.getElementById("customerModal") ;
+
+  customerModal.addEventListener('show.bs.modal',  function(event){
+
+      const row = event.relatedTarget;
+      document.getElementById('mId').value = row.getAttribute('data-id')
+      document.getElementById('mFirst').value = row.getAttribute('data-first')
+      document.getElementById('mLast').value = row.getAttribute('data-last')
+      document.getElementById('mAddress').value = row.getAttribute('data-address')
+      document.getElementById('mPhone').value = row.getAttribute('data-phone')
+      document.getElementById('mEmail').value = row.getAttribute('data-email')
+  })
+
+</script>
+{% endblock %}
+ 

@@ -1,0 +1,17 @@
+.navbar {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.nav-link {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.dropdown-menu {
+    border-radius: 8px;
+}
+body {
+    background-image: url('/static/images/national-cancer-institute-NFvdKIhxYlU-unsplash.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+}

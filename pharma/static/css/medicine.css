@@ -1,0 +1,21 @@
+.cr-img {
+    height: 200px; 
+    width: 100%;
+}
+.cd-img{
+    height: 200px; 
+    
+}
+.carousel-indicators button {
+
+    height: 12px !important;
+    width: 12px !important;
+    border-radius: 50%;
+}
+
+/* .loginform{
+    padding: 22px;
+    background-color: rgb(251, 249, 227);
+    margin: 85px;
+
+} */
